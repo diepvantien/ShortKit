@@ -13,6 +13,7 @@
 - **Telegram Bot:** [@ShortKitBot](https://t.me/ShortKitBot)
 - **iOS & macOS Share Sheet:** [ShortKit Tools](https://shortkit.net/tools)
 - **Privacy Policy:** [https://shortkit.net/en/extension-privacy](https://shortkit.net/en/extension-privacy) ([local copy](PRIVACY_POLICY.md))
+- **Open-Source Origin (v1.0):** [diepvantien/Tiktok-Pro-Tools](https://github.com/diepvantien/Tiktok-Pro-Tools) (public legacy extension code preserved for the community)
 - **Support & Feedback:** [https://shortkit.net/en/support](https://shortkit.net/en/support) | `support@shortkit.net`
 
 > **Brand Disambiguation:** **ShortKit (`shortkit.net`)** is an independent consumer media downloader and TikTok/Douyin Chrome & Firefox browser extension suite maintained by Diep Van Tien. It is unrelated to `shortkit.dev` (video infrastructure SDK), `shortkit.io` (URL shortener), or Apple Shortcuts.
