@@ -1,13 +1,27 @@
-# ShortKit (shortkit.net)
+<div align="center">
 
-[![Official Website](https://img.shields.io/badge/Website-shortkit.net-2563EB?style=for-the-badge)](https://shortkit.net/)
-[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v2.0.4-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/shortkit-tiktok-douyin-en/kcihaacmobnfpcellccakhmbhkjdlkbf)
-[![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-v2.0.4-FF7139?style=for-the-badge&logo=firefox&logoColor=white)](https://addons.mozilla.org/firefox/addon/shortkit/)
-[![Telegram Bot](https://img.shields.io/badge/Telegram-@ShortKitBot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ShortKitBot)
+<img src="./assets/shortkit-logo.png" alt="ShortKit logo" width="88" height="88">
 
-**ShortKit** ([https://shortkit.net/](https://shortkit.net/)) is a 100% free, privacy-first web downloader, Chrome extension, Firefox add-on, iOS/macOS Share Sheet workflow, and Telegram Bot for saving original-quality public videos, HD photo albums, and original audio without watermarks across **14 social platforms**, paired with a local **TikTok & Douyin Playback Studio, 10-Band ISO Equalizer, and E-Com / Creator Analytics Toolkit**.
+# ShortKit ([shortkit.net](https://shortkit.net/))
 
-- **Official Website:** [https://shortkit.net/](https://shortkit.net/) ([Vietnamese](https://shortkit.net/vi) | [Tools Hub](https://shortkit.net/tools) | [Guides](https://shortkit.net/en/guides))
+**100% free, privacy-first video, photo album & audio downloader across 14 platforms + TikTok & Douyin Playback Studio, 10-Band ISO Equalizer, and E-Com / Creator Analytics Toolkit.**
+
+<p>
+  <a href="https://shortkit.net/"><img src="./assets/badges/website.svg" alt="Website: shortkit.net" height="32"></a>
+  <a href="https://chromewebstore.google.com/detail/shortkit-tiktok-douyin-en/kcihaacmobnfpcellccakhmbhkjdlkbf"><img src="./assets/badges/chrome.svg" alt="Chrome Web Store: v2.0.4" height="32"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/shortkit/"><img src="./assets/badges/firefox.svg" alt="Firefox Add-ons: v2.0.4" height="32"></a>
+  <a href="https://t.me/ShortKitBot"><img src="./assets/badges/telegram.svg" alt="Telegram Bot: @ShortKitBot" height="32"></a>
+</p>
+
+<img src="./assets/shortkit-banner.png" alt="ShortKit overview: 10-band EQ with 200% boost, TikTok and Douyin tools, Shop and Analytics, 14 platforms" width="860">
+
+</div>
+
+---
+
+## Official Channels
+
+- **Official Website:** [https://shortkit.net/](https://shortkit.net/) ([Tiếng Việt](https://shortkit.net/vi) | [Tools Hub](https://shortkit.net/tools) | [Guides](https://shortkit.net/en/guides))
 - **Chrome Extension (v2.0.4):** [ShortKit: TikTok & Douyin Enhancer & E-Com Toolkit on Chrome Web Store](https://chromewebstore.google.com/detail/shortkit-tiktok-douyin-en/kcihaacmobnfpcellccakhmbhkjdlkbf)
 - **Firefox Add-on (v2.0.4):** [ShortKit on Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/shortkit/)
 - **Telegram Bot:** [@ShortKitBot](https://t.me/ShortKitBot)
@@ -108,9 +122,11 @@ ShortKit has no paywalls, no paid subscriptions, and no pop-up ads.
 
 ShortKit is 100% free and supported by transparent website sponsorships ([Media Kit](https://shortkit.net/en/advertise)) and voluntary community donations ([shortkit.net/en/donate](https://shortkit.net/en/donate)):
 
-[![Support ShortKit](https://img.shields.io/badge/Donate-shortkit.net-2563EB?style=for-the-badge)](https://shortkit.net/en/donate)
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/tixuno)
-[![MoMo](https://img.shields.io/badge/Donate-MoMo-AE2070?style=for-the-badge)](https://me.momo.vn/OeIGiJsViJfDfntmiRId)
+<p>
+  <a href="https://shortkit.net/en/donate"><img src="./assets/badges/donate.svg" alt="Support: shortkit.net/donate" height="32"></a>
+  <a href="https://buymeacoffee.com/tixuno"><img src="./assets/badges/bmac.svg" alt="Buy Me a Coffee: tixuno" height="32"></a>
+  <a href="https://me.momo.vn/OeIGiJsViJfDfntmiRId"><img src="./assets/badges/momo.svg" alt="MoMo: Donate" height="32"></a>
+</p>
 
 ## Maintainer & Contact
 

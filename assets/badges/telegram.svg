@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="225" height="32" viewBox="0 0 225 32" role="img" aria-label="Telegram Bot: @ShortKitBot">
+  <title>Telegram Bot: @ShortKitBot</title>
+  <clipPath id="r"><rect width="225" height="32" rx="7" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="110" height="32" fill="#111827"/>
+    <rect x="110" width="115" height="32" fill="#0284C7"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600">
+    <text x="55" y="20" fill="#FFFFFF">Telegram Bot</text>
+    <text x="168" y="20" fill="#FFFFFF" font-weight="700">@ShortKitBot</text>
+  </g>
+</svg>
