@@ -1,105 +1,79 @@
-# ShortKit Privacy Policy
+# ShortKit Extension Privacy Policy
 
 Effective date: April 18, 2026  
-Last updated: October 17, 2026  
-Applies to: ShortKit – TikTok & Douyin Video Tools, version 1.5.1  
-Developer: Diep Van Tien — dieptien290620@gmail.com
+Last updated: December 18, 2026  
+Applies to: ShortKit Browser Extension, version 2.0.4  
+Official Privacy Policy URL (Chrome Web Store): https://shortkit.net/en/extension-privacy (Vietnamese: https://shortkit.net/vi/extension-privacy)  
+Official service: https://shortkit.net  
+Contact: support@shortkit.net
 
 ## Purpose
 
-ShortKit adds tools for watching, understanding, organizing and saving TikTok and Douyin media. It processes website content and viewing activity for those features. The extension does not operate a developer-run analytics or advertising backend. The developer does not receive your watch-history database, playlists or usage statistics through the extension.
+ShortKit provides local playback and audio controls on TikTok, Douyin, and optional user-selected websites alongside original-quality public media downloads across 14 supported platforms through the ShortKit popup and ShortKit API v2 (`https://shortkit.net`). Local watch history, viewing statistics, and playlists remain on your device. ShortKit never collects personally identifiable information (name, email, phone, or address) inside the extension and never reads TikTok or Douyin passwords or login cookies.
 
-Local processing does not mean that the extension makes no network requests. The recipients and purposes of those requests are described below.
+## Information Processed and Stored
 
-## Information processed and stored
+- **Website content:** Public post URLs, media stream addresses, captions, comments, subtitles, thumbnails, post IDs, public author handles, engagement counts, and tagged product details (such as prices and ratings) needed for playback, downloads, creator analytics, and optional translation.
+- **Local viewing activity:** Video watch time, counts, and up to 200 recent video entries on TikTok and Douyin stored locally in your browser. Tab audio state is observed locally to support Auto-Pause. ShortKit does not request Chrome's browsing-history API or record visits on unrelated websites.
+- **Synced preferences:** Feature switches, interface language, playback speed, 10-band equalizer curves, volume boost, interface theme, enabled Universal Audio & EQ sites, and custom keyboard shortcuts use `chrome.storage.sync`.
+- **Local device storage:** Playlists, queue state, watch history, 30-day viewing statistics, personal viewing limits, theme mode, custom EQ preset bands, and Douyin online-translation consent use `chrome.storage.local` or extension `localStorage`.
+- **Optional account & session tokens (zero PII in extension):** If you choose to sign in to a Free ShortKit account on `https://shortkit.net`, the extension receives only your account tier and daily allowance counters (never your email, name, or phone number). ShortKit session tokens (`Guest` or `Free`) are stored in trusted `chrome.storage.session` and an extension-origin IndexedDB vault (`credential-store.js`) to maintain your session across browser restarts. Credentials are never stored in `chrome.storage.sync` and are never exposed to web page scripts.
+- **Files and local downloads:** Downloads, frame captures, subtitles, live recordings, playlist JSON exports, and creator data exports are saved directly to your device via Chrome's download manager, a user-chosen folder, or (for verified Douyin videos of 16 MiB or larger when supported) Chrome's user-initiated Save File Picker using parallel HTTP byte ranges.
 
-- Website content: media addresses, captions, comments, subtitles, thumbnails, post IDs, author names/handles and identifiers, engagement counts, and product information such as prices and seller details. These support playback, downloads, translation and creator tools.
-- Viewing activity: video viewing time, counts and recent video visits on supported sites. Tab audio status is observed to pause competing playback. ShortKit does not request Chrome's browsing-history API or maintain a history of unrelated websites.
-- Synced preferences: video-background blur settings, LIVE display choices (hide gifts, chat/viewers, host information and recommendations), feature switches, language, playback speed, equalizer settings, themes and shortcuts use Chrome storage sync. Chrome may transmit them through its sync service when sync is enabled.
-- Local information: playlists and their entries, player queue state, recent watch history, usage statistics, viewing limits, popup/player appearance and other preferences use extension storage or local browser storage.
-- Online-translation consent: a separate device-local choice, off by default including after upgrades. A previously selected language or legacy translation setting does not grant consent.
-- Video background: optional blur for regular TikTok videos uses an already loaded cover when available, or samples one decoded frame locally into temporary small canvases. The frozen background does not follow each changing frame. It does not upload or persist images, create another video stream, request additional media, or add network access.
-- Temporary information: media metadata, validated URLs, translation text/results and active download queues may be held in memory. A recent successful resolver choice is held temporarily in worker memory for each platform and purpose. Provider cooldown timestamps and failure counts use session storage; that scheduling record does not contain video URLs.
-- Files: downloads, screenshots of video frames, recordings, subtitles, playlist imports/exports and creator-data exports are processed on the device. Imported playlist files are not uploaded as files; playing or resolving an imported entry may send its media URL to a resolver. Files are saved using Chrome's download manager, a folder the user selects, or—for a verified Douyin video of 64 MiB or more—a file selected through Chrome's save-file picker. That large-file path can request up to eight byte ranges from the same media host and writes them directly to the selected file. A small in-page panel displays download progress; it does not send progress data to the developer.
+ShortKit is 100% free and does not require account registration to use Guest mode or local playback controls. It does not collect payment card numbers or financial information in the extension, does not request geolocation or microphone/camera access, and does not read platform authentication cookies through `chrome.cookies`.
 
-Website content may include names or other personal details. ShortKit does not require registration, ask for passwords or payment details, request geolocation, or use a keylogging feature. It does not use the Chrome cookies API.
+## Network Recipients and Purposes
 
-TikTok LIVE display controls change the visibility of page elements on your device. Their choices may sync through Chrome; toggling them does not send chat content or gift data to the developer or a media resolver.
+### 1. ShortKit API v2 and Account Authentication (`https://shortkit.net`)
 
-Analytics and Bulk Download have separate switches, disabled by default. Enabling a switch exposes the profile tool; scans start only when the user opens Analytics or requests a bulk scan. Profile scans stop when the page is hidden or a recognized verification challenge is visible. These are platform-content tools, not developer analytics uploads.
+- **Usage admission and media resolution:** When you analyze or download a public post from any of the 14 supported platforms (`TikTok`, `Douyin`, `Instagram`, `Facebook`, `Threads`, `X`, `Reddit`, `Bilibili`, `Xiaohongshu`, `Weibo`, `Kuaishou`, `Haokan`, `Pinterest`, `SoundCloud`) or open a TikTok Shop video, ShortKit sends the public post URL, an idempotent operation ID, and your ShortKit bearer token strictly to `https://shortkit.net` (and `https://stream.shortkit.net` when streaming media tickets). No third-party media-resolver services are contacted.
+- **Optional account sign-in (PKCE):** Signing in or creating a Free account uses `chrome.identity.launchWebAuthFlow` with RFC 7636 PKCE (`S256`) against `https://shortkit.net/auth/extension`, backed by Firebase Authentication (Google OAuth or Email/Password + Email OTP) and ShortKit's account service (including optional TOTP 2FA). Signing out revokes the device grant and clears local credentials. You can inspect and revoke individual browser sessions anytime at `https://shortkit.net/account#security`.
 
-The blur feature prepares a bounded window of the current and nearby feed cards using media already present on the page. While the tab is hidden, it retains the frozen background and layout but suspends rendering/measurement work. Returning to the tab resumes layout updates without uploading frames.
+### 2. TikTok, Douyin, and Platform Media CDNs
 
-## Network recipients and purposes
+- On TikTok and Douyin tabs, ShortKit reads page metadata and requests post details, subtitles, profile lists, tagged product details, or live-stream metadata needed for enabled features. Same-site platform requests may carry your existing browser session for that platform.
+- Downloading or playing media contacts the official CDN or ByteDance/Volcengine redirect CDN supplying the asset (`tiktokcdn`, `douyinvod`, `byteimg`, `bdcgslb`, etc., or `stream.shortkit.net`), which receives standard HTTP connection metadata including your IP address.
+- Activity Manager runs only when you explicitly open it on TikTok and manually select items on your own profile to review follows, likes, favorites, or reposts within your active TikTok page session.
 
-### TikTok, Douyin and media servers
+### 3. Optional Google Translate (`Douyin` Public Text Only)
 
-ShortKit reads page content and media metadata and requests platform pages, post details, profile lists, subtitles, product information and live-stream information for enabled features. Douyin page-context requests and some live lookups use the existing browser session. The browser may therefore send platform session cookies to that platform. Not all platform requests are anonymous.
+- Online translation is **off by default** and requires both explicit device-local consent and runtime optional host permission approval after reading the in-extension disclosure.
+- When enabled on Douyin, visible public text (such as video captions, titles, and public live comments) is sent with your chosen target language to `translate.googleapis.com`, `clients5.google.com`, or `translate.google.com`. Private messages, login forms, search history, and editable text inputs are excluded. Turn the toggle off at any time in the popup to stop new requests and clear pending queues.
 
-Playback, thumbnail display, subtitle retrieval and downloads contact the host supplying the asset. The host receives the requested URL and normal connection information, including your IP address and browser/network headers. Displaying a remotely hosted thumbnail in local history or a playlist also makes an image request; the stored history list itself is not uploaded.
+### 4. Optional Voluntary Support Links
 
-When you start Account Cleanup, it reads the relevant account lists and uses the platform interface to unfollow, unlike, remove favorites or undo reposts under your existing platform session.
+- Opening the optional Support section in the popup displays external links (Buy Me a Coffee, MoMo) and loads a static VietQR image from `img.vietqr.io` only if you explicitly select the bank transfer option. ShortKit does not collect, process, or store payment or financial details.
 
-### Media-link resolution services
+### 5. Optional Anonymous Bug Reports & Feature Feedback (`https://shortkit.net/api/v2/feedback`)
 
-When a feature needs a media link, ShortKit may send the relevant TikTok/Douyin post URL to tikwm.com, api.ttget.com, api.douyin.wtf or api.tiklydown.eu.org. This applies to single/bulk downloads, playlist metadata/playback and supported Shop-video playback. Shop playback prepares sources from metadata already present on the page and contacts external media resolvers when playback is requested. Ordinary browsing does not prefetch Shop media through third-party resolvers. A visibly blocked TikTok video may still trigger a platform product-information lookup.
+- Sent only when you explicitly submit the Feedback / Report Issue form. Submissions inside the extension are strictly anonymous (no email address or name is asked for or transmitted) and contain only the message you write, optional media link, optional screenshot (PNG, JPEG, or WebP up to 2 MB, re-encoded on the server to metadata-free WebP, visible only to ShortKit administrators, and automatically deleted after 30 days), and opt-in technical context (extension version, browser/OS family, enabled feature summary, and active host strictly limited to supported TikTok/Douyin domains). Deleting your account at `https://shortkit.net/account#security` anonymizes linked feedback and removes any stored screenshot.
 
-Resolver requests omit browser credentials and do not forward TikTok/Douyin cookies or passwords. A supplied URL may still contain a public author handle, post ID or necessary short-link parameters. Providers receive that URL, your IP address and ordinary request metadata, and return media links and post metadata. Caches, deduplication, request spacing and cooldowns reduce requests. A failure may cause another listed provider to be contacted.
+## Browser Permissions
 
-### Optional Google translation
+- `storage`: Store user settings, playlists, local watch history, daily viewing limits, enabled EQ sites, local translation consent, and isolated session state.
+- `downloads`: Save user-requested media files and monitor byte progress or completion for extension-initiated transfers.
+- `identity`: Complete secure OAuth/PKCE sign-in handoffs via `chrome.identity.launchWebAuthFlow` when you choose to sign in to your ShortKit account.
+- `alarms`: Keep the background service worker responsive only while an active user-started bulk download queue is running.
+- `declarativeNetRequest`: Apply scoped Referer/Origin compatibility headers for TikTok Shop and Douyin media downloads, and optionally block known TikTok Story view-receipt or regional analytics endpoints when enabled by the user.
+- `activeTab`: Read the active tab URL/origin only when you open the popup or click Enable site in Audio & EQ, supporting one-click link prefill and user-initiated audio controls on the current tab.
+- `scripting`: Inject the bundled local audio controller (`eq-universal.js`) into tabs where you explicitly enable Universal Audio & EQ so the 10-band ISO equalizer, volume boost (up to 200%), and anti-clip limiter run locally.
+- `optional_host_permissions`: Optional site access (`https://*/*`, `http://*/*`) is never requested at install time. Chrome prompts only when you explicitly click Enable/Add site or Smart Auto-Detect in Audio & EQ for additional websites, or when you explicitly enable Douyin online translation (Google Translate endpoints). You can remove any site or revoke optional access anytime in Chrome's extension settings.
+- `host_permissions`: Restricted at install time to `https://shortkit.net/*`, `https://stream.shortkit.net/*`, and TikTok/Douyin page and media CDN/redirect domains. ShortKit requests zero install-time `<all_urls>` or Google Translate permissions.
 
-Online translation is disabled until you read the in-extension disclosure and explicitly enable it on the current device. While enabled and a translated Douyin language is selected, visible text on public Douyin browsing pages, including thumbnail/video titles, captions, public live-room comments and other public-facing page components are sent with the target language to clients5.google.com, translate.googleapis.com or translate.google.com. Google also receives your IP address and ordinary connection metadata. Public text can contain names or other personal details.
+## Limits of View-Report Blocking
 
-Online translation processes text as it becomes visible within the page or a nested scroll area. It is no longer limited to a fixed list of title/comment selectors on public browsing pages. Editable fields, forms, recognized private messaging/login/search-history regions, account/private routes and unsupported page routes are excluded. Profile/following/friends pages are excluded except for recognized public post captions and comment regions inside an opened video overlay. Built-in interface labels and counter templates are translated locally. Other public text uses temporary translation caches; matching text can reuse a cached result. Website markup can change and no DOM-based exclusion can establish every text fragment's audience with certainty.
+Anonymous Mode (Story & Profile) blocks specific observed TikTok reporting endpoints via `declarativeNetRequest` and automatically pauses on your own account. It does not hide your IP address, strip platform cookies, alter native TikTok privacy settings, or guarantee complete absence from platform viewer lists.
 
-Turn online translation off in the Douyin section of the popup to clear pending local translation work and the page's translation cache and prevent new authorized requests. This cannot retract requests already sent. Changes to Douyin's page structure may make some text unavailable for translation.
+## Data Retention and User Controls
 
-### Support and donation links
+- **Account deletion & device revocation:** Manage connected devices or permanently delete your ShortKit account from `https://shortkit.net/account#security` (re-authentication + `DELETE` confirmation immediately locks the account, revokes all extension grants, and purges your Firebase Auth identity and contact records).
+- **Local watch history & stats:** Clear anytime in the popup under `Watch History -> Clear history` and `Usage Statistics -> Reset all stats`.
+- **Playlists & settings:** Edit or delete playlists in the ShortKit Player; uninstalling the extension removes extension-local storage.
 
-Opening the Bank donation dialog loads a QR image from img.vietqr.io containing the developer's bank details. It does not send your bank details or a payment instruction. Like other image requests, it exposes ordinary connection metadata to the host.
+## Chrome Web Store Limited Use Disclosure
 
-GitHub, Facebook, Buy Me a Coffee and Momo links open only when selected. Those sites may use their own cookies and privacy practices. Emailing the developer shares only what you choose to send; ShortKit does not automatically attach your history or logs.
+ShortKit's use and transfer of information received from browser APIs strictly adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data is used solely to provide and improve ShortKit's user-facing media playback, organization, and download features. ShortKit never sells user data, never uses data for personalized advertising, and never transfers data for creditworthiness, lending, or unrelated brokerage purposes.
 
-### Third-party handling
+## Contact
 
-The API endpoints used by ShortKit are HTTPS. Third parties may process and retain their own requests and logs under their own practices. The developer does not control their retention, cannot promise they keep no logs, and cannot erase their records. ShortKit does not upload media files, playlists or watch-history databases to the developer.
-
-## Browser permissions
-
-- storage: save preferences, playlists, recent history, usage statistics and local translation consent, and keep temporary provider scheduling state.
-- downloads: start user-requested downloads and observe byte progress, completion or interruption, including bulk jobs. The separate save-file picker used for eligible large Douyin videos is a user-initiated browser Web API and does not add a manifest permission.
-- alarms: schedule temporary background wake-ups during bulk jobs. This does not guarantee that jobs survive browser shutdown or every worker interruption.
-- declarativeNetRequest: set Douyin Referer/Origin headers only for extension-initiated GET/HEAD media requests on specified hosts, and optionally block the known TikTok Story receipt endpoint or selected regional profile analytics uploads. Download rules do not rewrite ordinary TikTok page requests or media response headers.
-
-Host access is limited to:
-
-- Platform pages/APIs: https://*.tiktok.com/*, https://*.douyin.com/*, https://*.iesdouyin.com/*.
-- TikTok media: https://*.tiktokcdn.com/*, https://*.tiktokcdn-us.com/*, https://*.tiktokcdn-eu.com/*, https://*.ibytedtos.com/*, https://*.byteoversea.com/*.
-- Douyin/shared media and APIs: https://*.douyinvod.com/*, https://*.zjcdn.com/*, https://*.douyinpic.com/*, https://*.byteimg.com/*, https://*.snssdk.com/*, https://*.pstatp.com/*, https://*.amemv.com/*.
-- Media resolvers: https://tikwm.com/*, https://api.douyin.wtf/*, https://api.tiklydown.eu.org/*, https://api.ttget.com/*.
-- Optional translation: https://translate.googleapis.com/*, https://translate.google.com/*, https://clients5.google.com/*.
-
-Page scripts run only on TikTok, Douyin and iesdouyin sites. Media/translation host permissions do not inject tools into those hosts' pages. ShortKit does not request all-sites, tabs, history, cookies, debugger, webRequest, nativeMessaging or unlimitedStorage permissions, or microphone/camera access.
-
-## Limits of view-report blocking
-
-Anonymous Story View and Anonymous Profile View block specific observed endpoints. Profile protection also suppresses other events in the same analytics batches. They do not hide your IP, remove platform cookies, change native account privacy settings, erase earlier visits or guarantee invisibility in viewer lists. Enable them before opening content. They do not disable ShortKit's local watch history.
-
-## Retention and your controls
-
-- Watch history: up to 200 entries with post URL/ID, author handle, thumbnail URL or local frame snapshot, duration and timestamp. Clear through Watch History → Clear history.
-- Usage statistics: up to 30 day entries. Clear through Usage Statistics → Reset all stats.
-- Playlists/preferences: remain until changed/deleted or the associated extension storage is removed. Delete playlists in the playlist player. Saved downloads/exports remain in your folder until you delete them.
-- Caches: temporary; some media entries expire after minutes, while other in-memory entries last until their page/worker closes or evicts them. Provider scheduling session data clears with the browser session.
-- Translation: disable online translation to stop new requests. Select Original (简体中文) for the original Douyin language. Disable Enable on Douyin to disable its tools.
-- Uninstalling normally removes extension-local storage. Chrome sync can retain or restore synced preferences under your Chrome settings. Saved downloads and third-party records are separate.
-
-The developer cannot remotely inspect or erase device-local information. If you voluntarily send information for support, include only what is needed.
-
-## Limited Use
-
-ShortKit's use and transfer of information received through its browser-extension features follow the Chrome Web Store User Data Policy, including the Limited Use requirements. Information is used for the stated user-facing features, not sold, used for personalized advertising, transferred for unrelated purposes, or used for creditworthiness or lending decisions. The developer does not allow routine human access to extension data. Information voluntarily provided for support is used to address that request, subject to applicable security and legal obligations.
-
-## Updates and contact
-
-Policy changes will be reflected in the date and version above. Contact Diep Van Tien at dieptien290620@gmail.com with questions about ShortKit's handling of information.
+Questions regarding privacy or data handling can be sent to `support@shortkit.net` or submitted via `https://shortkit.net`.
